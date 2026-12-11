@@ -1,4 +1,4 @@
-// Core business logic for Smart Group Expense Splitter (ES6+, zero dependencies)
+
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory();
@@ -32,6 +32,12 @@
     const trimmed = String(name || '').trim();
     if (!trimmed) {
       return { ok: false, error: 'Member name cannot be empty.' };
+    }
+    if (/\d/.test(trimmed)) {
+      return { ok: false, error: 'Member name cannot contain numbers.' };
+    }
+    if (!/^[\p{L}\s.'-]+$/u.test(trimmed) || !/\p{L}/u.test(trimmed)) {
+      return { ok: false, error: 'Please enter a valid name using letters only.' };
     }
     const exists = existingMembers.some(
       (m) => m.toLowerCase() === trimmed.toLowerCase()

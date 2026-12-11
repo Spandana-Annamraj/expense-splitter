@@ -59,4 +59,9 @@ npm test
 
 ## Team Members and Contributions
 
-- _[Add team member names and contributions here]_
+| Name | Responsibility |
+| --- | --- |
+| A. Spandana | Add-member and add-expense forms, validation rules, custom-split inputs with the live "Remaining" check |
+| J. Vaibhav | Share, paid and balance calculation, tax/tip handling, rounding, dashboard and balance table |
+| P. Siri Chandana | Settlement algorithm, logic.test.js, keeping the logic separate from the UI so it can be tested in Node |
+| G. Bhargava Ram | HTML and CSS layout, Bootstrap, localStorage, alerts, expense history, sample data, demo video |

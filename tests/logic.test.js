@@ -30,10 +30,15 @@ assert.strictEqual(formatSignedINR(3000), '+₹3,000');
 assert.strictEqual(formatSignedINR(-1000), '-₹1,000');
 assert.strictEqual(formatSignedINR(0), '₹0');
 
-// 3. Member validation (empty & case-insensitive duplicate)
+// 3. Member validation (empty, numeric/invalid, & case-insensitive duplicate)
 assert.strictEqual(validateMemberName('   ', []).ok, false);
+assert.strictEqual(validateMemberName('1', []).ok, false);
+assert.strictEqual(validateMemberName('123', []).ok, false);
+assert.strictEqual(validateMemberName('Rahul1', []).ok, false);
+assert.strictEqual(validateMemberName('---', []).ok, false);
 assert.strictEqual(validateMemberName('rahul', ['Rahul']).ok, false);
 assert.strictEqual(validateMemberName('Meera', ['Rahul']).ok, true);
+assert.strictEqual(validateMemberName('Rahul Sharma', ['Priya']).ok, true);
 
 // 4. Expense validation (negative amount, negative tax/tip, mismatched custom split)
 const members = ['A', 'B'];
