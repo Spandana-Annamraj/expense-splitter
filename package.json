@@ -1,0 +1,9 @@
+{
+  "name": "expense-splitter",
+  "version": "1.0.0",
+  "description": "Smart Group Expense Splitter web app for tracking group trip expenses and calculating minimal settlements.",
+  "scripts": {
+    "test": "node tests/logic.test.js"
+  },
+  "license": "ISC"
+}
